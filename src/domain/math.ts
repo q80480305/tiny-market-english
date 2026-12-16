@@ -18,14 +18,14 @@ export type CountQuestion = {
 export const COUNT_QUESTIONS_PER_ROUND = 3;
 
 const COUNTABLE_OBJECTS: CountObject[] = [
-  { id: 'apple', english: 'apple', plural: 'apples', chinese: '苹果', emoji: '🍎' },
-  { id: 'cat', english: 'cat', plural: 'cats', chinese: '小猫', emoji: '🐱' },
-  { id: 'banana', english: 'banana', plural: 'bananas', chinese: '香蕉', emoji: '🍌' },
-  { id: 'dog', english: 'dog', plural: 'dogs', chinese: '小狗', emoji: '🐶' },
-  { id: 'orange', english: 'orange', plural: 'oranges', chinese: '橙子', emoji: '🍊' },
-  { id: 'duck', english: 'duck', plural: 'ducks', chinese: '小鸭', emoji: '🐥' },
-  { id: 'grape', english: 'grape', plural: 'grapes', chinese: '葡萄', emoji: '🍇' },
-  { id: 'rabbit', english: 'rabbit', plural: 'rabbits', chinese: '小兔', emoji: '🐰' },
+  { id: 'apple', english: 'apple', plural: 'apples', chinese: '苹果', emoji: 'apple' },
+  { id: 'cat', english: 'cat', plural: 'cats', chinese: '小猫', emoji: 'cat' },
+  { id: 'banana', english: 'banana', plural: 'bananas', chinese: '香蕉', emoji: 'banana' },
+  { id: 'dog', english: 'dog', plural: 'dogs', chinese: '小狗', emoji: 'dog' },
+  { id: 'orange', english: 'orange', plural: 'oranges', chinese: '橙子', emoji: 'orange' },
+  { id: 'duck', english: 'duck', plural: 'ducks', chinese: '小鸭', emoji: 'duck' },
+  { id: 'grape', english: 'grape', plural: 'grapes', chinese: '葡萄', emoji: 'grape' },
+  { id: 'rabbit', english: 'rabbit', plural: 'rabbits', chinese: '小兔', emoji: 'rabbit' },
 ];
 
 const NUMBER_WORDS: Record<number, string> = {
