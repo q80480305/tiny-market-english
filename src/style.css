@@ -146,8 +146,8 @@ button:focus-visible { outline: 4px solid #f4a83c; outline-offset: 3px; }
 .word-study { width: min(100%, 632px); min-height: 275px; margin: 0 auto; padding: 18px 40px; border: 1px solid #ecede1; border-radius: 24px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 33px; background: #fff9e9; box-shadow: 0 6px 0 #f0e8d1; }
 .study-image { width: 222px; height: 222px; justify-self: end; position: relative; overflow: hidden; border: 5px solid white; border-radius: 29px; display: grid; place-items: center; background: radial-gradient(circle at 34% 27%, #fff 0 4%, #fff8e9 4.5% 100%); box-shadow: 0 8px 22px rgba(121, 103, 60, .12); }
 .fruit-glow { width: 122px; height: 122px; position: absolute; border-radius: 50%; background: var(--fruit-color); opacity: .13; filter: blur(2px); }
-.fruit-emoji { position: relative; z-index: 1; font-size: 112px; line-height: 1; filter: drop-shadow(0 9px 4px rgba(99, 82, 57, .12)); animation: fruit-float 3s ease-in-out infinite; }
-.fruit-emoji .svg-icon { width: 154px; height: 130px; display: block; }
+.fruit-art { position: relative; z-index: 1; font-size: 112px; line-height: 1; filter: drop-shadow(0 9px 4px rgba(99, 82, 57, .12)); animation: fruit-float 3s ease-in-out infinite; }
+.fruit-art .svg-icon { width: 154px; height: 130px; display: block; }
 .image-sparkle { position: absolute; color: #ecc355; }
 .sparkle-one { top: 27px; right: 31px; font-size: 22px; }
 .sparkle-two { top: 61px; left: 22px; font-size: 17px; }
@@ -189,8 +189,9 @@ button:focus-visible { outline: 4px solid #f4a83c; outline-offset: 3px; }
 .answer-card:active { transform: translateY(1px); box-shadow: 0 3px 0 #d9e9df; }
 .answer-card.hint-target { border-color: #7dcbb0; background: #f2fff1; }
 .answer-key { width: 22px; height: 22px; position: absolute; top: 10px; left: 11px; border: 1px solid #e7efea; border-radius: 8px; display: grid; place-items: center; color: #8ea29e; background: rgba(255, 255, 255, .75); font-size: 10px; font-weight: 900; }
-.answer-emoji { font-size: 74px; line-height: 1.1; filter: drop-shadow(0 5px 3px rgba(101, 86, 49, .1)); transition: transform .18s; }
-.answer-card:hover .answer-emoji { transform: scale(1.08) rotate(-3deg); }
+.answer-art { font-size: 74px; line-height: 1.1; filter: drop-shadow(0 5px 3px rgba(101, 86, 49, .1)); transition: transform .18s; }
+.answer-art .svg-icon { width: 106px; height: 88px; display: block; }
+.answer-card:hover .answer-art { transform: scale(1.08) rotate(-3deg); }
 .answer-name { color: #64817f; font-size: 12px; font-weight: 900; }
 .answer-check { width: 24px; height: 24px; position: absolute; right: 11px; bottom: 11px; border-radius: 8px; display: grid; place-items: center; color: #fff; background: #45b99a; opacity: 0; transform: scale(.6); transition: .15s; }
 .answer-card.hint-target .answer-check { opacity: .82; transform: scale(1); }
@@ -310,7 +311,7 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
   .welcome-fox { right: 18%; bottom: 99px; font-size: 150px; }
   .word-study { min-height: 250px; padding: 16px 25px; }
   .study-image { width: 195px; height: 195px; }
-  .fruit-emoji { font-size: 99px; }
+  .fruit-art { font-size: 99px; }
   .lesson-shell, .quiz-shell, .result-shell, .complete-shell, .book-shell { min-height: min(650px, calc(100vh - 103px)); padding-right: 28px; padding-left: 28px; }
 }
 
@@ -374,7 +375,7 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
   .lesson-heading p, .quiz-heading p { font-size: 10px; }
   .word-study { min-height: 0; padding: 13px; grid-template-columns: minmax(115px, .95fr) 1.05fr; gap: 13px; border-radius: 19px; }
   .study-image { width: 100%; height: auto; aspect-ratio: 1; border-width: 4px; border-radius: 21px; }
-  .fruit-emoji { font-size: clamp(62px, 19vw, 91px); }
+  .fruit-art { font-size: clamp(62px, 19vw, 91px); }
   .image-label { right: 6px; bottom: 6px; padding: 4px 7px; font-size: 8px; }
   .image-sparkle { font-size: 14px; }
   .study-details h2 { margin: 5px 0 10px; font-size: clamp(21px, 7vw, 29px); overflow-wrap: anywhere; }
@@ -397,7 +398,7 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
   .answer-grid { gap: 8px; }
   .answer-card { min-height: clamp(116px, 37vw, 151px); border-radius: 16px; gap: 5px; }
   .answer-key { width: 18px; height: 18px; top: 6px; left: 6px; border-radius: 6px; font-size: 8px; }
-  .answer-emoji { font-size: clamp(47px, 16vw, 67px); }
+  .answer-art { font-size: clamp(47px, 16vw, 67px); }
   .answer-name { font-size: 10px; }
   .answer-check { width: 20px; height: 20px; right: 6px; bottom: 6px; border-radius: 7px; font-size: 11px; }
   .quiz-footer { margin-top: 8px; }

@@ -32,6 +32,10 @@ export function svgIcon(id: string, color = palettes[id] ?? '#72b7aa', label = '
 
 export function categoryIcon(id: string): string {
   const map: Record<string, string> = { fruits: 'strawberry', animals: 'cat', food: 'soup', colors: 'rainbow', feelings: 'happy', body: 'hands', family: 'home-family', transport: 'bus', nature: 'flower', toys: 'kite', home: 'book' };
-  if (id === 'rainbow') return `<svg class="svg-icon" viewBox="0 0 104 88" role="img" aria-label="彩虹" xmlns="http://www.w3.org/2000/svg"><path d="M18 68a34 34 0 0 1 68 0" fill="none" stroke="#f08072" stroke-width="9"/><path d="M26 68a26 26 0 0 1 52 0" fill="none" stroke="#f1c34d" stroke-width="9"/><path d="M34 68a18 18 0 0 1 36 0" fill="none" stroke="#69b58c" stroke-width="9"/></svg>`;
-  return svgIcon(map[id] ?? id, palettes[map[id] ?? id], id);
+  const iconId = map[id] ?? id;
+  if (iconId === 'rainbow') return `<svg class="svg-icon" viewBox="0 0 104 88" role="img" aria-label="彩虹" xmlns="http://www.w3.org/2000/svg"><path d="M18 68a34 34 0 0 1 68 0" fill="none" stroke="#f08072" stroke-width="9"/><path d="M26 68a26 26 0 0 1 52 0" fill="none" stroke="#f1c34d" stroke-width="9"/><path d="M34 68a18 18 0 0 1 36 0" fill="none" stroke="#69b58c" stroke-width="9"/></svg>`;
+  if (id === 'ear') return `<svg class="svg-icon" viewBox="0 0 104 88" role="img" aria-label="聆听" xmlns="http://www.w3.org/2000/svg"><path d="M62 64c-3 8-8 12-15 9-8-4-7-15-9-23-2-8-8-13-7-22 1-15 16-23 30-17 10 4 15 15 14 26" fill="#f1b790" stroke="#996c59" stroke-width="4" stroke-linecap="round"/><path d="M57 29c7-3 13 2 12 9-1 5-7 7-9 12-2 5 1 9-4 12-5 3-10-1-10-6" fill="none" stroke="#a87862" stroke-width="4" stroke-linecap="round"/></svg>`;
+  if (id === 'puzzle') return `<svg class="svg-icon" viewBox="0 0 104 88" role="img" aria-label="拼图" xmlns="http://www.w3.org/2000/svg"><path d="M23 24h18c-3-10 2-15 10-15s13 6 10 15h19v18c10-3 15 2 15 10s-6 13-15 10v17H61c3-10-2-15-10-15s-13 6-10 15H23V60c-10 3-15-2-15-10s6-13 15-10Z" fill="#9a7fd0" stroke="#68558c" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  if (id === 'number') return `<svg class="svg-icon" viewBox="0 0 104 88" role="img" aria-label="数字" xmlns="http://www.w3.org/2000/svg"><path d="M36 17 29 70M63 17 56 70M22 36h52M18 55h52" fill="none" stroke="#dcaa39" stroke-width="8" stroke-linecap="round"/></svg>`;
+  return svgIcon(iconId, palettes[iconId], id);
 }

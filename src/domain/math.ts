@@ -3,7 +3,7 @@ export type CountObject = {
   english: string;
   plural: string;
   chinese: string;
-  emoji: string;
+  illustrationId: string;
 };
 
 export type CountQuestion = {
@@ -11,21 +11,21 @@ export type CountQuestion = {
   question: string;
   objectEnglish: string;
   objectChinese: string;
-  emoji: string;
+  illustrationId: string;
   target: number;
 };
 
 export const COUNT_QUESTIONS_PER_ROUND = 3;
 
 const COUNTABLE_OBJECTS: CountObject[] = [
-  { id: 'apple', english: 'apple', plural: 'apples', chinese: '苹果', emoji: 'apple' },
-  { id: 'cat', english: 'cat', plural: 'cats', chinese: '小猫', emoji: 'cat' },
-  { id: 'banana', english: 'banana', plural: 'bananas', chinese: '香蕉', emoji: 'banana' },
-  { id: 'dog', english: 'dog', plural: 'dogs', chinese: '小狗', emoji: 'dog' },
-  { id: 'orange', english: 'orange', plural: 'oranges', chinese: '橙子', emoji: 'orange' },
-  { id: 'duck', english: 'duck', plural: 'ducks', chinese: '小鸭', emoji: 'duck' },
-  { id: 'grape', english: 'grape', plural: 'grapes', chinese: '葡萄', emoji: 'grape' },
-  { id: 'rabbit', english: 'rabbit', plural: 'rabbits', chinese: '小兔', emoji: 'rabbit' },
+  { id: 'apple', english: 'apple', plural: 'apples', chinese: '苹果', illustrationId: 'apple' },
+  { id: 'cat', english: 'cat', plural: 'cats', chinese: '小猫', illustrationId: 'cat' },
+  { id: 'banana', english: 'banana', plural: 'bananas', chinese: '香蕉', illustrationId: 'banana' },
+  { id: 'dog', english: 'dog', plural: 'dogs', chinese: '小狗', illustrationId: 'dog' },
+  { id: 'orange', english: 'orange', plural: 'oranges', chinese: '橙子', illustrationId: 'orange' },
+  { id: 'duck', english: 'duck', plural: 'ducks', chinese: '小鸭', illustrationId: 'duck' },
+  { id: 'grape', english: 'grape', plural: 'grapes', chinese: '葡萄', illustrationId: 'grape' },
+  { id: 'rabbit', english: 'rabbit', plural: 'rabbits', chinese: '小兔', illustrationId: 'rabbit' },
 ];
 
 const NUMBER_WORDS: Record<number, string> = {
@@ -48,7 +48,7 @@ export function createCountRound(roundIndex: number): CountQuestion[] {
       question: `How many ${object.plural} can you see?`,
       objectEnglish: object.english,
       objectChinese: object.chinese,
-      emoji: object.emoji,
+      illustrationId: object.illustrationId,
       target,
     };
   });
