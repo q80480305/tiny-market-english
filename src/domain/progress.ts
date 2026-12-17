@@ -34,3 +34,9 @@ export function saveProgress(progress: Progress): void {
     // Storage can be disabled; the game remains playable for this visit.
   }
 }
+
+export function resetProgress(progress: Progress): Progress {
+  const reset = { ...defaults, soundOn: progress.soundOn };
+  saveProgress(reset);
+  return reset;
+}

@@ -2,7 +2,7 @@ import { ALL_WORDS, CATEGORY_META, createChoices, createRound, WORD_BANK, WORDS_
 import { createCountChoices, createCountRound, numberWord, type CountQuestion } from './domain/math';
 import { chooseMatchCard, createMatchRound, createMatchState, isMatchComplete, type MatchState } from './domain/matching';
 import { categoryIcon, svgIcon } from './ui/svg';
-import { loadProgress, saveProgress, type Progress } from './domain/progress';
+import { loadProgress, resetProgress, saveProgress, type Progress } from './domain/progress';
 import type Phaser from 'phaser';
 import './style.css';
 
@@ -153,10 +153,11 @@ class TinyMarketApp {
     const words = WORD_BANK[this.bookCategory] ?? WORD_BANK.fruits;
     const cards = words.map((word) => `<article class="vocab-card ${known.has(word.id) ? 'is-known' : 'is-learning'}"><div class="vocab-art" style="--fruit-color:${word.color}"><span>${svgIcon(word.id, word.color, word.chinese)}</span>${known.has(word.id) ? '<i aria-label="已认识">✓</i>' : ''}</div><div class="vocab-info"><strong>${word.english}</strong><span>${word.chinese}</span><small>${known.has(word.id) ? '已经认识' : '等你来发现'}</small></div><button class="vocab-speak" data-action="speak-word" data-word="${word.id}" aria-label="听 ${word.english}">◖)</button></article>`).join('');
     const meta = CATEGORY_META.find((item) => item.id === this.bookCategory)!;
-    return `<section class="book-shell"><div class="book-heading"><button class="back-button book-back" data-action="book-back">←</button><div><div class="step-label">MY LITTLE WORD BOOK</div><h1>我的词汇本</h1><p>认识 ${known.size} / ${ALL_WORDS.length} 个词。想听哪个，就点喇叭。</p></div><div class="book-tally"><strong>${known.size}<span> / ${ALL_WORDS.length}</span></strong><small>已认识</small></div></div><div class="book-summary"><span>${categoryIcon(this.bookCategory)}</span><span><strong>${meta.name}</strong><small>${meta.description}</small></span><span class="book-summary-stars">★ ${this.progress.stars}</span></div><nav class="book-category-tabs" aria-label="词汇主题">${categories}</nav><div class="vocab-grid">${cards}</div><button class="primary-button book-play" data-action="book-play"><span>开始听音找图</span><span class="button-arrow">→</span></button></section>`;
+    return `<section class="book-shell"><div class="book-heading"><button class="back-button book-back" data-action="book-back">←</button><div><div class="step-label">MY LITTLE WORD BOOK</div><h1>我的词汇本</h1><p>认识 ${known.size} / ${ALL_WORDS.length} 个词。想听哪个，就点喇叭。</p></div><div class="book-tally"><strong>${known.size}<span> / ${ALL_WORDS.length}</span></strong><small>已认识</small></div></div><div class="book-summary"><span>${categoryIcon(this.bookCategory)}</span><span><strong>${meta.name}</strong><small>${meta.description}</small></span><span class="book-summary-stars">★ ${this.progress.stars}</span></div><nav class="book-category-tabs" aria-label="词汇主题">${categories}</nav><div class="vocab-grid">${cards}</div><button class="primary-button book-play" data-action="book-play"><span>开始听音找图</span><span class="button-arrow">→</span></button><div class="book-maintenance"><span>学习进度保存在这台设备</span><button class="reset-progress-button" data-action="confirm-reset">重置学习进度</button></div></section>`;
   }
 
   private modal(): string {
+    if (this.notice === 'confirm-reset') return `<div class="modal-backdrop" role="presentation"><section class="pause-dialog reset-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title"><button class="dialog-close" data-action="cancel-reset" aria-label="关闭确认">×</button><div class="pause-icon reset-icon" aria-hidden="true">↺</div><div class="step-label">START FRESH</div><h2 id="reset-title">要重新开始吗？</h2><p>这会清除已认识的单词、星星和完成轮数。声音设置会保留，清除后无法恢复。</p><button class="reset-confirm-button" data-action="reset-progress">清除学习记录</button><button class="secondary-button" data-action="cancel-reset">先不重置</button></section></div>`;
     if (!this.notice.startsWith('paused:')) return '';
     return `<div class="modal-backdrop" role="presentation"><section class="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pause-title"><button class="dialog-close" data-action="resume" aria-label="继续游戏">×</button><div class="pause-icon">Ⅱ</div><div class="step-label">TAKE YOUR TIME</div><h2 id="pause-title">休息一下吧</h2><p>小伙伴会在这里等你。</p><button class="primary-button" data-action="resume"><span>继续游戏</span><span class="button-arrow">→</span></button><button class="secondary-button" data-action="restart">从头再玩这一轮</button><button class="home-link" data-action="leave-paused">回到乐园首页</button></section></div>`;
   }
@@ -184,6 +185,9 @@ class TinyMarketApp {
       case 'book': this.returnView = this.view === 'book' ? this.returnView : this.view; this.view = 'book'; this.notice = ''; this.render(); break;
       case 'book-back': this.view = ['learn', 'quiz', 'result'].includes(this.returnView) ? this.returnView : 'home'; this.render(); break;
       case 'book-category': this.bookCategory = target.dataset.category ?? 'fruits'; this.render(); break;
+      case 'confirm-reset': this.notice = 'confirm-reset'; this.render(); break;
+      case 'cancel-reset': this.notice = ''; this.render(); break;
+      case 'reset-progress': this.progress = resetProgress(this.progress); this.notice = ''; this.bookCategory = 'fruits'; this.render(); this.toast('学习进度已重置，可以重新开始啦。'); break;
       case 'sound': this.progress.soundOn = !this.progress.soundOn; if (!this.progress.soundOn) window.speechSynthesis?.cancel(); this.persist(); this.render(); break;
       case 'pause': this.pause(); break;
       case 'resume': this.resume(); break;
