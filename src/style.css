@@ -143,11 +143,11 @@ button:focus-visible { outline: 4px solid #f4a83c; outline-offset: 3px; }
 .step-number { width: 23px; height: 23px; border-radius: 8px; display: inline-grid; place-items: center; color: #fff; background: #73cbb0; font-size: 10px; letter-spacing: 0; }
 .lesson-heading h1, .quiz-heading h1, .book-heading h1 { margin: 10px 0 3px; color: #32545b; font-size: 27px; font-weight: 900; }
 .lesson-heading p, .quiz-heading p, .book-heading p { margin: 0; color: #829799; font-size: 12px; font-weight: 600; }
-.word-study { width: min(100%, 632px); min-height: 275px; margin: 0 auto; padding: 18px 40px; border: 1px solid #ecede1; border-radius: 24px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 33px; background: #fff9e9; box-shadow: 0 6px 0 #f0e8d1; }
-.study-image { width: 222px; height: 222px; justify-self: end; position: relative; overflow: hidden; border: 5px solid white; border-radius: 29px; display: grid; place-items: center; background: radial-gradient(circle at 34% 27%, #fff 0 4%, #fff8e9 4.5% 100%); box-shadow: 0 8px 22px rgba(121, 103, 60, .12); }
-.fruit-glow { width: 122px; height: 122px; position: absolute; border-radius: 50%; background: var(--fruit-color); opacity: .13; filter: blur(2px); }
-.fruit-art { position: relative; z-index: 1; font-size: 112px; line-height: 1; filter: drop-shadow(0 9px 4px rgba(99, 82, 57, .12)); animation: fruit-float 3s ease-in-out infinite; }
-.fruit-art .svg-icon { width: 154px; height: 130px; display: block; }
+.word-study { width: min(100%, 690px); min-height: 300px; margin: 0 auto; padding: 18px 34px; border: 1px solid #ecede1; border-radius: 24px; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 28px; background: #fff9e9; box-shadow: 0 6px 0 #f0e8d1; }
+.study-image { width: min(100%, 252px); aspect-ratio: 1; justify-self: end; position: relative; overflow: hidden; border: 5px solid white; border-radius: 29px; display: grid; place-items: center; background: radial-gradient(circle at 34% 27%, #fff 0 4%, #fff8e9 4.5% 100%); box-shadow: 0 8px 22px rgba(121, 103, 60, .12); }
+.fruit-glow { width: 156px; height: 156px; position: absolute; border-radius: 50%; background: var(--fruit-color); opacity: .13; filter: blur(2px); }
+.fruit-art { width: 94%; position: relative; z-index: 1; line-height: 1; filter: drop-shadow(0 9px 4px rgba(99, 82, 57, .12)); animation: fruit-float 3s ease-in-out infinite; }
+.fruit-art .svg-icon { width: 100%; height: auto; display: block; overflow: visible; }
 .image-sparkle { position: absolute; color: #ecc355; }
 .sparkle-one { top: 27px; right: 31px; font-size: 22px; }
 .sparkle-two { top: 61px; left: 22px; font-size: 17px; }
@@ -189,8 +189,8 @@ button:focus-visible { outline: 4px solid #f4a83c; outline-offset: 3px; }
 .answer-card:active { transform: translateY(1px); box-shadow: 0 3px 0 #d9e9df; }
 .answer-card.hint-target { border-color: #7dcbb0; background: #f2fff1; }
 .answer-key { width: 22px; height: 22px; position: absolute; top: 10px; left: 11px; border: 1px solid #e7efea; border-radius: 8px; display: grid; place-items: center; color: #8ea29e; background: rgba(255, 255, 255, .75); font-size: 10px; font-weight: 900; }
-.answer-art { font-size: 74px; line-height: 1.1; filter: drop-shadow(0 5px 3px rgba(101, 86, 49, .1)); transition: transform .18s; }
-.answer-art .svg-icon { width: 106px; height: 88px; display: block; }
+.answer-art { width: 88%; max-width: 132px; line-height: 1.1; filter: drop-shadow(0 5px 3px rgba(101, 86, 49, .1)); transition: transform .18s; }
+.answer-art .svg-icon { width: 100%; height: auto; display: block; }
 .answer-card:hover .answer-art { transform: scale(1.08) rotate(-3deg); }
 .answer-name { color: #64817f; font-size: 12px; font-weight: 900; }
 .answer-check { width: 24px; height: 24px; position: absolute; right: 11px; bottom: 11px; border-radius: 8px; display: grid; place-items: center; color: #fff; background: #45b99a; opacity: 0; transform: scale(.6); transition: .15s; }
@@ -267,9 +267,9 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
 .book-summary-stars { margin-left: auto; color: #dba434; font-size: 11px; font-weight: 900; }
 .vocab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .vocab-card { min-height: 97px; padding: 10px; position: relative; border: 1px solid #e7eee8; border-radius: 16px; display: grid; grid-template-columns: 66px 1fr 30px; align-items: center; gap: 8px; background: #fff; }
-.vocab-art { width: 62px; height: 68px; position: relative; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--fruit-color) 14%, white); }
-.vocab-art > span { font-size: 38px; filter: drop-shadow(0 3px 2px rgba(64, 59, 47, .09)); }
-.vocab-art > span .svg-icon { width: 55px; height: 53px; }
+.vocab-art { width: 70px; height: 76px; position: relative; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--fruit-color) 14%, white); }
+.vocab-art > span { width: 94%; filter: drop-shadow(0 3px 2px rgba(64, 59, 47, .09)); }
+.vocab-art > span .svg-icon { width: 100%; height: auto; display: block; }
 .vocab-art > i { width: 18px; height: 18px; position: absolute; top: -5px; right: -4px; border: 2px solid white; border-radius: 7px; display: grid; place-items: center; color: #fff; background: #45b58e; font-size: 10px; font-style: normal; font-weight: 900; }
 .vocab-info strong, .vocab-info span, .vocab-info small { display: block; }
 .vocab-info strong { color: #527173; font-size: 12px; font-weight: 900; }
@@ -311,7 +311,7 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
   .welcome-fox { right: 18%; bottom: 99px; font-size: 150px; }
   .word-study { min-height: 250px; padding: 16px 25px; }
   .study-image { width: 195px; height: 195px; }
-  .fruit-art { font-size: 99px; }
+  .fruit-art { width: 94%; }
   .lesson-shell, .quiz-shell, .result-shell, .complete-shell, .book-shell { min-height: min(650px, calc(100vh - 103px)); padding-right: 28px; padding-left: 28px; }
 }
 
@@ -375,7 +375,7 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
   .lesson-heading p, .quiz-heading p { font-size: 10px; }
   .word-study { min-height: 0; padding: 13px; grid-template-columns: minmax(115px, .95fr) 1.05fr; gap: 13px; border-radius: 19px; }
   .study-image { width: 100%; height: auto; aspect-ratio: 1; border-width: 4px; border-radius: 21px; }
-  .fruit-art { font-size: clamp(62px, 19vw, 91px); }
+  .fruit-art { width: 94%; }
   .image-label { right: 6px; bottom: 6px; padding: 4px 7px; font-size: 8px; }
   .image-sparkle { font-size: 14px; }
   .study-details h2 { margin: 5px 0 10px; font-size: clamp(21px, 7vw, 29px); overflow-wrap: anywhere; }
@@ -596,7 +596,7 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
 }
 .match-picture-card:hover, .match-word-card:hover { border-color: #91d4b5; background: #f6fff7; transform: translateY(-2px); }
 .match-picture-card > :first-child { font-size: clamp(40px, 6vw, 66px); line-height: 1.05; }
-.match-picture-card > :first-child .svg-icon { width: clamp(52px, 8vw, 78px); height: clamp(45px, 7vw, 68px); }
+.match-picture-card > :first-child .svg-icon { width: clamp(60px, 9vw, 88px); height: auto; }
 .match-picture-card strong, .match-picture-card b, .match-word-card strong, .match-word-card b { max-width: 100%; color: #62807f; font-size: 11px; font-weight: 900; overflow-wrap: anywhere; }
 .match-word-grid { margin-top: 13px; }
 .match-word-card { min-height: 62px; padding: 9px 8px; color: #52706f; background: #f9fcf8; font-size: 13px; font-weight: 900; }
@@ -659,7 +659,8 @@ kbd { min-width: 17px; height: 19px; margin-right: 2px; border: 1px solid #dce8e
   .match-picture-grid, .match-word-grid { gap: 7px; }
   .match-picture-grid { margin-top: 13px; }
   .match-picture-card { min-height: clamp(85px, 27vw, 112px); border-radius: 14px; gap: 3px; }
-  .match-picture-card > :first-child { font-size: clamp(35px, 12vw, 55px); }
+  .match-picture-card > :first-child { width: 82%; font-size: clamp(35px, 12vw, 55px); }
+  .match-picture-card > :first-child .svg-icon { width: 100%; }
   .match-picture-card strong, .match-picture-card b, .match-word-card strong, .match-word-card b { font-size: 9px; }
   .match-word-grid { margin-top: 8px; }
   .match-word-card { min-height: 49px; padding: 6px 4px; border-radius: 12px; font-size: 10px; }
