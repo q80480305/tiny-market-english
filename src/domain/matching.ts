@@ -50,13 +50,15 @@ function shuffle<T>(values: T[], random: () => number): T[] {
 function uniqueWords(pool: FruitWord[]): FruitWord[] {
   const ids = new Set<string>();
   const englishNames = new Set<string>();
+  const illustrations = new Set<string>();
 
   return pool.filter((word) => {
     const id = word.id.trim();
     const english = word.english.trim().replace(/\s+/g, ' ').toLowerCase();
-    if (!id || !english || ids.has(id) || englishNames.has(english)) return false;
+    if (!id || !english || ids.has(id) || englishNames.has(english) || illustrations.has(word.illustrationId)) return false;
     ids.add(id);
     englishNames.add(english);
+    illustrations.add(word.illustrationId);
     return true;
   });
 }

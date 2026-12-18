@@ -26,6 +26,7 @@ export const CATEGORY_META: CategoryMeta[] = [
   { id: 'nature', name: '自然发现', illustrationId: 'flower', description: '抬头看看天空，低头看看花草。' },
   { id: 'toys', name: '玩具乐园', illustrationId: 'kite', description: '发现一起玩耍的好伙伴。' },
   { id: 'home', name: '日常物品', illustrationId: 'book', description: '认识家里常见的小物品。' },
+  { id: 'daily-phrases', name: '生活口语', illustrationId: 'home-family', description: '练习每天都能用上的英语短句。' },
 ];
 
 export const CATEGORY_IDS = CATEGORY_META.map((category) => category.id);
@@ -118,6 +119,59 @@ export const WORD_BANK: Record<string, FruitWord[]> = {
     { id: 'bed', english: 'bed', chinese: '床', illustrationId: 'bed', color: '#8e9bc5', phrase: 'Time for bed.' },
     { id: 'shoe', english: 'shoe', chinese: '鞋子', illustrationId: 'shoe', color: '#e88575', phrase: 'Put on your shoes.' },
     { id: 'bag', english: 'bag', chinese: '书包', illustrationId: 'bag', color: '#e0ac4c', phrase: 'My bag is here.' },
+    { id: 'toothbrush', english: 'toothbrush', chinese: '牙刷', illustrationId: 'toothbrush', color: '#6caebc', phrase: 'This is my toothbrush.' },
+    { id: 'towel', english: 'towel', chinese: '毛巾', illustrationId: 'towel', color: '#83bdad', phrase: 'Here is a clean towel.' },
+    { id: 'soap', english: 'soap', chinese: '肥皂', illustrationId: 'soap', color: '#d98baa', phrase: 'Use soap to wash your hands.' },
+    { id: 'pajamas', english: 'pajamas', chinese: '睡衣', illustrationId: 'pajamas', color: '#9386bd', phrase: 'Put on your pajamas.' },
+    { id: 'plate', english: 'plate', chinese: '盘子', illustrationId: 'plate', color: '#78b7bb', phrase: 'Put the apple on the plate.' },
+    { id: 'spoon', english: 'spoon', chinese: '勺子', illustrationId: 'spoon', color: '#c9a65f', phrase: 'Eat your soup with a spoon.' },
+    { id: 'fork', english: 'fork', chinese: '叉子', illustrationId: 'fork', color: '#8899a8', phrase: 'Use a fork to eat.' },
+    { id: 'toilet', english: 'toilet', chinese: '马桶', illustrationId: 'toilet', color: '#8bb7cf', phrase: 'The toilet is over there.' },
+    { id: 'door', english: 'door', chinese: '门', illustrationId: 'door', color: '#d79668', phrase: 'Please close the door.' },
+    { id: 'window', english: 'window', chinese: '窗户', illustrationId: 'window', color: '#7db6d5', phrase: 'Look out the window.' },
+    { id: 'shirt', english: 'shirt', chinese: '衬衫', illustrationId: 'shirt', color: '#e78375', phrase: 'Put on your shirt.' },
+    { id: 'water', english: 'water', chinese: '水', illustrationId: 'water', color: '#66b5d2', phrase: 'I drink water every day.' },
+  ],
+  'daily-phrases': [
+    { id: 'phrase-hello', english: 'Hello!', chinese: '你好！', illustrationId: 'mom', color: '#ef8d75', phrase: '' },
+    { id: 'phrase-good-morning', english: 'Good morning!', chinese: '早上好！', illustrationId: 'sun', color: '#efbf4c', phrase: '' },
+    { id: 'phrase-good-afternoon', english: 'Good afternoon!', chinese: '下午好！', illustrationId: 'sun', color: '#efa84d', phrase: '' },
+    { id: 'phrase-good-night', english: 'Good night!', chinese: '晚安！', illustrationId: 'moon', color: '#9c91ca', phrase: '' },
+    { id: 'phrase-goodbye', english: 'Goodbye!', chinese: '再见！', illustrationId: 'grandma', color: '#d58eaa', phrase: '' },
+    { id: 'phrase-how-are-you', english: 'How are you?', chinese: '你好吗？', illustrationId: 'happy', color: '#e7b847', phrase: '' },
+    { id: 'phrase-im-fine', english: "I'm fine, thank you.", chinese: '我很好，谢谢。', illustrationId: 'happy', color: '#76b89a', phrase: '' },
+    { id: 'phrase-see-you', english: 'See you later!', chinese: '待会儿见！', illustrationId: 'dad', color: '#7ba8cb', phrase: '' },
+    { id: 'phrase-please', english: 'Please.', chinese: '请。', illustrationId: 'hands', color: '#e0ad72', phrase: '' },
+    { id: 'phrase-thank-you', english: 'Thank you!', chinese: '谢谢你！', illustrationId: 'sister', color: '#d38fc2', phrase: '' },
+    { id: 'phrase-welcome', english: "You're welcome.", chinese: '不客气。', illustrationId: 'brother', color: '#77b9a9', phrase: '' },
+    { id: 'phrase-excuse-me', english: 'Excuse me.', chinese: '打扰一下。', illustrationId: 'grandpa', color: '#90a8bb', phrase: '' },
+    { id: 'phrase-sorry', english: "I'm sorry.", chinese: '对不起。', illustrationId: 'sad', color: '#78a6cf', phrase: '' },
+    { id: 'phrase-help', english: 'Help me, please.', chinese: '请帮帮我。', illustrationId: 'hands', color: '#e5ad6e', phrase: '' },
+    { id: 'phrase-hungry', english: "I'm hungry.", chinese: '我饿了。', illustrationId: 'soup', color: '#e58a69', phrase: '' },
+    { id: 'phrase-thirsty', english: "I'm thirsty.", chinese: '我渴了。', illustrationId: 'cup', color: '#71b8b5', phrase: '' },
+    { id: 'phrase-tired', english: "I'm sleepy.", chinese: '我困了。', illustrationId: 'bed', color: '#9587bd', phrase: '' },
+    { id: 'phrase-toilet', english: 'I need the toilet.', chinese: '我想上厕所。', illustrationId: 'toilet', color: '#8bb7cf', phrase: '' },
+    { id: 'phrase-water', english: 'Some water, please.', chinese: '请给我一些水。', illustrationId: 'water', color: '#66b5d2', phrase: '' },
+    { id: 'phrase-cold', english: "I'm cold.", chinese: '我觉得冷。', illustrationId: 'shirt', color: '#7da7cf', phrase: '' },
+    { id: 'phrase-hot', english: "I'm hot.", chinese: '我觉得热。', illustrationId: 'sun', color: '#ec8b66', phrase: '' },
+    { id: 'phrase-wash-hands', english: 'Wash your hands.', chinese: '洗洗手。', illustrationId: 'hands', color: '#e1b47c', phrase: '' },
+    { id: 'phrase-brush-teeth', english: 'Brush your teeth.', chinese: '刷刷牙。', illustrationId: 'toothbrush', color: '#70b9bf', phrase: '' },
+    { id: 'phrase-shoes', english: 'Put on your shoes.', chinese: '穿上鞋子。', illustrationId: 'shoe', color: '#e88575', phrase: '' },
+    { id: 'phrase-take-off-shoes', english: 'Take off your shoes.', chinese: '脱下鞋子。', illustrationId: 'shoe', color: '#dc987c', phrase: '' },
+    { id: 'phrase-open-door', english: 'Open the door.', chinese: '把门打开。', illustrationId: 'door', color: '#d79668', phrase: '' },
+    { id: 'phrase-close-door', english: 'Close the door, please.', chinese: '请把门关好。', illustrationId: 'door', color: '#cb8c62', phrase: '' },
+    { id: 'phrase-tidy-up', english: 'Put away your toys.', chinese: '把玩具收好。', illustrationId: 'blocks', color: '#dfad58', phrase: '' },
+    { id: 'phrase-breakfast', english: "Let's eat breakfast.", chinese: '我们吃早饭吧。', illustrationId: 'bread', color: '#d79b54', phrase: '' },
+    { id: 'phrase-bedtime', english: "It's time for bed.", chinese: '该睡觉啦。', illustrationId: 'bed', color: '#8e9bc5', phrase: '' },
+    { id: 'phrase-come-here', english: 'Come here, please.', chinese: '请到这里来。', illustrationId: 'mom', color: '#ed9c9c', phrase: '' },
+    { id: 'phrase-wait', english: 'Wait for me!', chinese: '等一等我！', illustrationId: 'dad', color: '#7ca9cf', phrase: '' },
+    { id: 'phrase-play', english: "Let's play together.", chinese: '我们一起玩吧。', illustrationId: 'ball', color: '#74b48a', phrase: '' },
+    { id: 'phrase-your-turn', english: "It's your turn.", chinese: '轮到你啦。', illustrationId: 'ball', color: '#e18a77', phrase: '' },
+    { id: 'phrase-my-turn', english: "It's my turn.", chinese: '轮到我啦。', illustrationId: 'ball', color: '#79b5a5', phrase: '' },
+    { id: 'phrase-catch', english: 'Catch the ball!', chinese: '接住球！', illustrationId: 'ball', color: '#ec846f', phrase: '' },
+    { id: 'phrase-read', english: 'Read with me.', chinese: '和我一起读吧。', illustrationId: 'book', color: '#6aa6d3', phrase: '' },
+    { id: 'phrase-i-can', english: 'I can do it!', chinese: '我能做到！', illustrationId: 'happy', color: '#f1c44e', phrase: '' },
+    { id: 'phrase-again', english: 'One more time, please.', chinese: '请再来一次。', illustrationId: 'hands', color: '#d8a06a', phrase: '' },
   ],
 };
 
@@ -132,7 +186,12 @@ export function createRound(roundIndex: number, categoryId = 'fruits'): FruitWor
 }
 
 export function createChoices(target: FruitWord, pool: FruitWord[] = FRUITS, seed = 0): FruitWord[] {
-  const others = pool.filter((word, index) => word.id !== target.id && pool.findIndex((candidate) => candidate.id === word.id) === index);
+  const seenIllustrations = new Set([target.illustrationId]);
+  const others = pool.filter((word, index) => {
+    if (word.id === target.id || pool.findIndex((candidate) => candidate.id === word.id) !== index || seenIllustrations.has(word.illustrationId)) return false;
+    seenIllustrations.add(word.illustrationId);
+    return true;
+  });
   const start = others.length ? ((Math.trunc(seed) % others.length) + others.length) % others.length : 0;
   const distractors = Array.from({ length: Math.min(2, others.length) }, (_, index) => others[(start + index) % others.length]);
   const choices = [target, ...distractors];
